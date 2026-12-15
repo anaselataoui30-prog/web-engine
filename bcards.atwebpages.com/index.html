@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Business Card Generator</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <header class="app-header">
+        <h1 class="app-title">Business Card Studio</h1>
+        <p class="app-subtitle">Design, edit, and save your cards</p>
+        <button class="mobile-my-cards-toggle" id="mobileMyCardsToggle" aria-label="Toggle saved cards">My Cards</button>
+    </header>
+
+    <div class="app-container">
+        <!-- Sidebar: Template Gallery + Saved Cards -->
+        <aside class="sidebar" id="templateSidebar">
+            <div class="sidebar-label">Templates</div>
+            <div class="template-gallery" id="templateGallery"></div>
+            <div class="my-cards-section" id="myCardsSection">
+                <div class="sidebar-label">My Cards</div>
+                <div class="saved-cards-list" id="savedCardsList"></div>
+                <p class="no-saved-cards" id="noSavedCards">No saved cards yet.</p>
+            </div>
+        </aside>
+
+        <!-- Main Area: Live Preview -->
+        <main class="preview-area" id="previewArea">
+            <div class="preview-wrapper" id="previewWrapper">
+                <div class="preview-card-container" id="previewCardContainer"></div>
+            </div>
+            <div class="preview-label" id="previewLabel">Minimal</div>
+        </main>
+
+        <!-- Right Editing Panel -->
+        <aside class="edit-panel" id="editPanel">
+            <h2 class="panel-title">Edit Card</h2>
+            <form id="cardForm" class="card-form">
+                <div class="form-group">
+                    <label for="fieldName">Full Name</label>
+                    <input type="text" id="fieldName" placeholder="John Doe" />
+                </div>
+                <div class="form-group">
+                    <label for="fieldTitle">Job Title</label>
+                    <input type="text" id="fieldTitle" placeholder="CEO" />
+                </div>
+                <div class="form-group">
+                    <label for="fieldCompany">Company</label>
+                    <input type="text" id="fieldCompany" placeholder="ACME Inc." />
+                </div>
+                <div class="form-group">
+                    <label for="fieldPhone">Phone</label>
+                    <input type="tel" id="fieldPhone" placeholder="+1 (555) 123-4567" />
+                </div>
+                <div class="form-group">
+                    <label for="fieldEmail">Email</label>
+                    <input type="email" id="fieldEmail" placeholder="john.doe@acme.com" />
+                </div>
+                <div class="form-group">
+                    <label for="fieldWebsite">Website</label>
+                    <input type="url" id="fieldWebsite" placeholder="www.acme.com" />
+                </div>
+                <div class="form-group">
+                    <label for="fieldAddress">Address</label>
+                    <input type="text" id="fieldAddress" placeholder="123 Main Street, New York, NY" />
+                </div>
+                <div class="form-group logo-group">
+                    <label>Logo</label>
+                    <div class="logo-controls">
+                        <button type="button" class="logo-upload-btn" id="logoUploadBtn">Upload Logo</button>
+                        <button type="button" class="logo-remove-btn" id="logoRemoveBtn" style="display:none;">Remove</button>
+                    </div>
+                    <div class="logo-preview" id="logoPreview">
+                        <span>No logo</span>
+                    </div>
+                </div>
+                <button type="button" class="save-card-btn" id="saveCardBtn">Save Card</button>
+            </form>
+        </aside>
+    </div>
+
+    <!-- Crop Modal -->
+    <div class="modal-overlay" id="cropModal" style="display:none;">
+        <div class="modal-content">
+            <h3>Adjust Logo</h3>
+            <div class="crop-container" id="cropContainer">
+                <canvas id="cropCanvas" width="400" height="400"></canvas>
+                <div class="crop-selection" id="cropSelection"></div>
+            </div>
+            <div class="crop-controls">
+                <label>Zoom: <input type="range" id="zoomSlider" min="0.1" max="3" step="0.01" value="1"></label>
+                <label><input type="checkbox" id="circularToggle"> Circular</label>
+            </div>
+            <div class="modal-buttons">
+                <button id="cancelCropBtn">Cancel</button>
+                <button id="applyCropBtn">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <footer class="app-footer">
+        <p>Card dimensions: 3.5in × 2in &nbsp;|&nbsp; All data is stored locally</p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
